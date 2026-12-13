@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>techwithesh posts</title>
+<style>
+body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#0b1020;color:#e8ecf5}
+header{padding:20px 16px 8px}h1{margin:0;font-size:22px}header p{margin:6px 0 0;color:#aab3c5;font-size:14px}
+ol{list-style:none;margin:0;padding:8px 12px 40px}
+li{display:flex;gap:12px;background:#151c30;border-radius:14px;padding:10px;margin:10px 0}
+li.done{opacity:.45}
+img{width:84px;height:150px;object-fit:cover;border-radius:10px;flex:none}
+.b{flex:1;min-width:0}.d{color:#f5c542;font-weight:700;font-size:13px}.t{font-weight:600;margin:2px 0 8px}
+button,a.s{display:block;width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:11px;margin:6px 0;font:600 15px system-ui;text-align:center;text-decoration:none}
+.p{background:#f5c542;color:#0b1020}.c,a.s{background:#26304a;color:#e8ecf5}
+.m{font-size:13px;color:#9fe3b0;min-height:1em}
+</style></head><body>
+<header><h1>@techwithesh &middot; 30 Days of DevOps</h1>
+<p>Tap <b>Post on Instagram</b> &rarr; caption copy hoil ani video share menu madhe ughdel &rarr; <b>Instagram Reels</b> nivad &rarr; caption jaagi long-press &rarr; <b>Paste</b> &rarr; More options &rarr; <b>Schedule</b> (7:30 PM).</p></header>
+<ol id="list"></ol>
+<script>
+const POSTS = [{"day": 3, "title": "Git branching that teams use", "date": "Mon 14 Dec", "caption": "Day 3/30 of DevOps: Git branching that teams actually use. ⏸ Pause on each slide to read the notes.\n\nLong-lived feature branches drift away from main and turn into painful merges. Trunk-based development keeps branches short (hours, not weeks), merges into main every day, and hides unfinished work behind feature flags. Small PRs get real reviews and merge faster.\n\nTomorrow, Day 4: CI vs CD vs CD.\nSend this to the teammate with the 3-week branch.\n\n#devops #git #learndevops #softwareengineering #techwithesh"}, {"day": 4, "title": "CI vs CD vs CD", "date": "Tue 15 Dec", "caption": "Day 4/30 of DevOps: CI vs CD vs CD. ⏸ Pause on each slide to read the notes.\n\nCI (Continuous Integration) builds and tests every push. Continuous Delivery keeps every change ready to ship, but a human clicks deploy. Continuous Deployment removes the button: if all checks pass, it goes live on its own.\n\nTomorrow, Day 5: build artifacts and versions.\nSave this before your next interview.\n\n#devops #cicd #learndevops #softwareengineering #techwithesh"}, {"day": 5, "title": "Build artifacts and versions", "date": "Wed 16 Dec", "caption": "Day 5/30 of DevOps: build artifacts and versions. ⏸ Pause on each slide to read the notes.\n\nAn artifact is the packaged output of your build (a .jar, a Docker image, a .zip). Build it once, test it, and ship that same artifact to every environment. Only the config changes. Semantic versioning (MAJOR.MINOR.PATCH) tells everyone what kind of change it is and makes rollbacks easy.\n\nTomorrow, Day 6: containers vs VMs.\n\n#devops #cicd #semver #learndevops #techwithesh"}, {"day": 6, "title": "Containers vs VMs", "date": "Thu 17 Dec", "caption": "Day 6/30 of DevOps: containers vs VMs. ⏸ Pause on each slide to read the notes.\n\nA VM pretends to be a whole computer and runs its own full operating system. A container packs only your app and its libraries and shares the host's kernel. No OS to boot, which is why containers start in seconds and use far less memory.\n\nTomorrow, Day 7: Docker image layers.\n\n#devops #docker #containers #learndevops #techwithesh"}, {"day": 7, "title": "Docker image layers", "date": "Fri 18 Dec", "caption": "Day 7/30 of DevOps: Docker image layers. ⏸ Pause on each slide to read the notes.\n\nEvery FROM, RUN and COPY adds a layer, and Docker reuses unchanged layers from its cache. But when one layer changes, everything after it rebuilds. Copy your package files and install dependencies before copying the source code, and your builds go from minutes to seconds.\n\nTomorrow, Day 8: Docker volumes and networks.\n\n#devops #docker #dockerfile #learndevops #techwithesh"}, {"day": 8, "title": "Docker volumes and networks", "date": "Sat 19 Dec", "caption": "Day 8/30 of DevOps: Docker volumes and networks. ⏸ Pause on each slide to read the notes.\n\nContainers are disposable, so data written inside them disappears when they're removed. Volumes keep data outside the container so a new container gets the same data. Networks let containers find each other by name, so your app connects to db:5432 instead of an IP address.\n\nTomorrow, Day 9: registries and tags.\n\n#devops #docker #learndevops #cloudcomputing #techwithesh"}, {"day": 9, "title": "Registries and tags", "date": "Sun 20 Dec", "caption": "Day 9/30 of DevOps: registries and tags. ⏸ Pause on each slide to read the notes.\n\nA registry (Docker Hub, GHCR, ECR) stores your images: CI pushes, servers pull. A tag labels a version, and :latest is only the default name, not a promise. Two servers pulling :latest can run different code. Pin exact tags or digests in production.\n\nTomorrow, Day 10: Docker Compose.\n\n#devops #docker #learndevops #cloudcomputing #techwithesh"}];
+const done = JSON.parse(localStorage.getItem('done') || '[]');
+const list = document.getElementById('list');
+for (const p of POSTS) {
+  const li = document.createElement('li');
+  if (done.includes(p.day)) li.className = 'done';
+  li.innerHTML = `<img src="posts/day${p.day}.jpg" alt="">
+  <div class="b"><div class="d">DAY ${p.day} &middot; ${p.date}</div><div class="t">${p.title}</div>
+  <button class="p">Post on Instagram</button><button class="c">Copy caption</button>
+  <a class="s" href="posts/day${p.day}.jpg" download>Save cover</a><div class="m"></div></div>`;
+  const msg = li.querySelector('.m');
+  const btn = li.querySelector('.p');
+  let file = null;
+  // Prefetch the video so share() still runs inside the tap (browsers expire the tap after a few seconds).
+  const load = () => file ? Promise.resolve(file) : fetch(`posts/day${p.day}.mp4`).then(r => r.blob())
+      .then(b => file = new File([b], `techwithesh_day${p.day}.mp4`, {type: 'video/mp4'}));
+  btn.onclick = async () => {
+    if (!file) { msg.textContent = 'Video load hot aahe...'; await load(); msg.textContent = 'Ready! Parat "Post on Instagram" dab.'; btn.textContent = 'Post on Instagram (ready)'; return; }
+    navigator.clipboard.writeText(p.caption).catch(() => {});
+    try {
+      await navigator.share({files: [file]});
+      msg.textContent = 'Caption copy zala. Instagram madhe Paste kar.';
+      if (!done.includes(p.day)) { done.push(p.day); localStorage.setItem('done', JSON.stringify(done)); li.className = 'done'; }
+    } catch (e) { if (e.name !== 'AbortError') { msg.textContent = 'Share chalat nahi: video download hoto, gallery madhun post kar.'; location.href = `posts/day${p.day}.mp4`; } }
+  };
+  li.querySelector('.c').onclick = () => navigator.clipboard.writeText(p.caption).then(() => msg.textContent = 'Caption copy zala.');
+  list.appendChild(li);
+}
+</script></body></html>
